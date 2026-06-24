@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>CoreDigital</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#F8FAFC;
+overflow-x:hidden;
+color:#111827;
+}
+
+::-webkit-scrollbar{
+width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+background:#2563EB;
+border-radius:50px;
+}
+
+
+.loader{
+
+position:fixed;
+inset:0;
+background:white;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+transition:1s;
+
+}
+
+.loader.hide{
+
+opacity:0;
+visibility:hidden;
+
+}
+
+.spinner{
+
+width:70px;
+height:70px;
+border:4px solid #dbeafe;
+border-top:4px solid #2563EB;
+border-radius:50%;
+animation:spin 1s linear infinite;
+
+}
+
+@keyframes spin{
+
+100%{
+transform:rotate(360deg);
+}
+
+}
+
+
+nav{
+
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:25px 9%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+backdrop-filter:blur(20px);
+background:rgba(255,255,255,.75);
+z-index:1000;
+
+}
+
+.logo{
+
+font-size:30px;
+font-weight:900;
+color:#2563EB;
+
+}
+
+.phone{
+
+text-decoration:none;
+font-weight:700;
+color:#111;
+
+}
+
+
+
+.hero{
+
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:0 9%;
+
+}
+
+
+.content{
+
+max-width:900px;
+text-align:center;
+
+}
+
+.badge{
+
+display:inline-block;
+padding:12px 25px;
+border-radius:50px;
+background:#DBEAFE;
+color:#1D4ED8;
+font-size:14px;
+font-weight:700;
+margin-bottom:30px;
+
+}
+
+h1{
+
+font-size:70px;
+line-height:1.1;
+margin-bottom:25px;
+
+}
+
+
+.hero p{
+
+font-size:21px;
+line-height:1.8;
+color:#6B7280;
+margin-bottom:45px;
+
+}
+
+
+.btn{
+
+padding:18px 40px;
+border-radius:15px;
+background:#2563EB;
+text-decoration:none;
+color:white;
+font-weight:700;
+display:inline-block;
+transition:.4s;
+
+}
+
+.btn:hover{
+
+transform:translateY(-4px);
+
+box-shadow:0 20px 40px rgba(37,99,235,.3);
+
+}
+
+
+.stats{
+
+margin-top:70px;
+display:flex;
+justify-content:center;
+gap:25px;
+flex-wrap:wrap;
+
+}
+
+.stat{
+
+background:white;
+padding:25px 40px;
+border-radius:20px;
+box-shadow:0 10px 40px rgba(0,0,0,.05);
+
+}
+
+.stat h2{
+
+font-size:32px;
+
+}
+
+.stat p{
+
+font-size:15px;
+margin-top:10px;
+
+}
+
+
+
+.packages{
+
+padding:120px 9%;
+
+}
+
+.title{
+
+text-align:center;
+font-size:50px;
+margin-bottom:15px;
+
+}
+
+.subtitle{
+
+text-align:center;
+color:#6B7280;
+margin-bottom:70px;
+
+}
+
+
+.grid{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:35px;
+
+}
+
+
+.card{
+
+background:white;
+padding:45px;
+border-radius:30px;
+box-shadow:0 15px 40px rgba(0,0,0,.05);
+transition:.4s;
+position:relative;
+
+}
+
+
+.card:hover{
+
+transform:translateY(-10px);
+
+}
+
+
+.best{
+
+border:2px solid #2563EB;
+
+}
+
+
+.best::before{
+
+content:"MOST POPULAR";
+position:absolute;
+top:-15px;
+left:50%;
+transform:translateX(-50%);
+background:#2563EB;
+padding:8px 20px;
+border-radius:50px;
+font-size:12px;
+font-weight:700;
+color:white;
+
+}
+
+
+.card h3{
+
+font-size:30px;
+margin-bottom:20px;
+
+}
+
+
+.price{
+
+font-size:55px;
+font-weight:900;
+color:#2563EB;
+margin-bottom:25px;
+
+}
+
+.card p{
+
+line-height:1.8;
+color:#6B7280;
+
+}
+
+
+
+.cta{
+
+padding:140px 9%;
+text-align:center;
+
+}
+
+
+.cta h2{
+
+font-size:55px;
+margin-bottom:25px;
+
+}
+
+
+.cta p{
+
+max-width:800px;
+margin:auto;
+font-size:19px;
+line-height:1.8;
+color:#6B7280;
+margin-bottom:45px;
+
+}
+
+
+footer{
+
+padding:40px;
+text-align:center;
+color:#6B7280;
+
+}
+
+
+.hidden{
+
+opacity:0;
+transform:translateY(60px);
+transition:1s;
+
+}
+
+.show{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+
+
+@media(max-width:768px){
+
+h1{
+
+font-size:42px;
+
+}
+
+.title{
+
+font-size:38px;
+
+}
+
+.cta h2{
+
+font-size:38px;
+
+}
+
+nav{
+
+padding:20px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<div class="loader">
+
+<div class="spinner"></div>
+
+</div>
+
+
+
+<nav>
+
+<div class="logo">
+
+CoreDigital
+
+</div>
+
+
+<a class="phone" href="tel:+447828736726">
+
++44 7828736726
+
+</a>
+
+</nav>
+
+
+
+<section class="hero">
+
+
+<div class="content hidden">
+
+<div class="badge">
+
+Only 3 projects available this month
+
+</div>
+
+
+<h1>
+
+Your competitors already have websites.<br>
+
+Do you?
+
+</h1>
+
+
+<p>
+
+More than 80% of customers search online before buying.
+
+A professional website instantly increases trust, attracts more clients and helps your business stand out from local competitors.
+
+Your website works for you 24 hours a day, every day.
+
+</p>
+
+
+
+<a href="tel:+447828736726" class="btn">
+
+Get Started
+
+</a>
+
+
+
+<div class="stats">
+
+
+<div class="stat">
+
+<h2>24/7</h2>
+
+<p>Online Presence</p>
+
+</div>
+
+
+
+<div class="stat">
+
+<h2>+70%</h2>
+
+<p>Higher Credibility</p>
+
+</div>
+
+
+
+<div class="stat">
+
+<h2>Fast</h2>
+
+<p>Mobile Optimized</p>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+<section class="packages">
+
+
+<h2 class="title hidden">
+
+Packages
+
+</h2>
+
+
+<p class="subtitle hidden">
+
+Choose the perfect solution for your business.
+
+</p>
+
+
+
+<div class="grid">
+
+
+
+<div class="card hidden">
+
+<h3>
+
+Landing Page
+
+</h3>
+
+<div class="price">
+
+€180
+
+</div>
+
+<p>
+
+Perfect for advertisements, services and lead generation.
+
+Designed to convert visitors into customers with a modern layout and strong call-to-actions.
+
+</p>
+
+</div>
+
+
+
+
+<div class="card best hidden">
+
+<h3>
+
+Premium Website
+
+</h3>
+
+<div class="price">
+
+€320
+
+</div>
+
+<p>
+
+A complete website for businesses that want authority and trust.
+
+Multiple pages, premium animations, SEO optimization and a professional presentation.
+
+</p>
+
+</div>
+
+
+
+
+<div class="card hidden">
+
+<h3>
+
+Online Store
+
+</h3>
+
+<div class="price">
+
+€1000
+
+</div>
+
+<p>
+
+Sell products online with a professional ecommerce platform including payments, product management and conversion-focused design.
+
+</p>
+
+</div>
+
+
+
+</div>
+
+</section>
+
+
+
+
+<section class="cta hidden">
+
+<h2>
+
+Businesses without websites lose customers every day.
+
+</h2>
+
+
+<p>
+
+A professionally designed website is your digital salesperson.
+
+It builds trust instantly, improves your brand image and gives customers a reason to choose you over competitors.
+
+</p>
+
+
+<a href="tel:+447828736726" class="btn">
+
+Call Now
+
+</a>
+
+</section>
+
+
+
+<footer>
+
+© 2026 CoreDigital
+
+</footer>
+
+
+
+
+<script>
+
+window.onload=()=>{
+
+document.querySelector(".loader").classList.add("hide");
+
+};
+
+
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add("show");
+
+}
+
+});
+
+});
+
+
+document.querySelectorAll(".hidden").forEach(el=>{
+
+observer.observe(el);
+
+});
+
+
+
+</script>
+
+</body>
+                       </html>
